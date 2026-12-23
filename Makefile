@@ -16,6 +16,7 @@ lint:
 	npx --no -- tsc
 	npx --no -- knip
 	$(MAKE) build
+	! npm publish --dry-run --access public 2>&1 | grep -A 9 'errors corrected'
 
 test:
 	node --test --experimental-test-coverage --test-coverage-include-all --test-coverage-include="src/**" --test-coverage-lines=$(COVERAGE) --test-coverage-branches=$(COVERAGE) --test-coverage-functions=$(COVERAGE) "test/**/*.test.ts"

@@ -12,7 +12,7 @@
     "node": ">=26"
   },
   "bin": {
-    "template-ts": "./dist/cli.js"
+    "template-ts": "dist/cli.js"
   },
   "exports": {
     ".": {

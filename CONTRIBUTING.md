@@ -11,5 +11,5 @@ runs everything CI runs: lint, tests with coverage, dependency audit. `make fmt`
 ## Requirements
 
 - Node 26
-- make
+- make and jq
 - `make setup` installs the rest

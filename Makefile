@@ -1,4 +1,5 @@
 COVERAGE ?= 90
+SHELL := bash
 
 .PHONY: check setup fmt lint test audit lock build sbom
 
@@ -22,6 +23,7 @@ test:
 audit:
 	npm audit
 	npm audit signatures
+	set -o pipefail; npm sbom --omit dev --sbom-format cyclonedx | jq -f .github/licenses.jq
 
 lock:
 	npm install --package-lock-only

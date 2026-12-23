@@ -1,5 +1,6 @@
 .editorconfig
 .github/dependabot.yml
+.github/licenses.jq
 .github/managed
 .github/workflows/ci.yml
 .github/workflows/release.yml
@@ -9,5 +10,5 @@ LICENSE
 Makefile
 biome.json
 knip.json
-tsconfig.json
 tsconfig.build.json
+tsconfig.json

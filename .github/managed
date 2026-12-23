@@ -5,7 +5,6 @@
 .github/workflows/release.yml
 .node-version
 .npmrc
-CONTRIBUTING.md
 LICENSE
 Makefile
 biome.json

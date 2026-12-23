@@ -1,3 +1,5 @@
+COVERAGE ?= 90
+
 .PHONY: check setup fmt lint test audit lock build
 
 check: lint test audit
@@ -15,7 +17,7 @@ lint:
 	$(MAKE) build
 
 test:
-	node --test --experimental-test-coverage --test-coverage-include-all --test-coverage-include="src/**" --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 "test/**/*.test.ts"
+	node --test --experimental-test-coverage --test-coverage-include-all --test-coverage-include="src/**" --test-coverage-lines=$(COVERAGE) --test-coverage-branches=$(COVERAGE) --test-coverage-functions=$(COVERAGE) "test/**/*.test.ts"
 
 audit:
 	npm audit
@@ -28,3 +30,5 @@ lock:
 build:
 	rm -rf dist
 	npx --no -- tsc -p tsconfig.build.json
+
+-include project.mk

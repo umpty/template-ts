@@ -12,3 +12,4 @@ runs everything CI runs: lint, tests with coverage, dependency audit. `make fmt`
 
 - Node 24
 - make
+- `make setup` installs the rest

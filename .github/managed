@@ -1,0 +1,12 @@
+.editorconfig
+.github/dependabot.yml
+.github/managed
+.github/workflows/ci.yml
+.github/workflows/release.yml
+.npmrc
+CONTRIBUTING.md
+LICENSE
+Makefile
+biome.json
+tsconfig.json
+tsconfig.build.json

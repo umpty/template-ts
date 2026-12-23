@@ -4,11 +4,13 @@
 
 Starting point for umpty TypeScript projects.
 
-## Install
+## Install and update
 
 ```sh
-npm install template-ts
+npm install --global template-ts@latest
 ```
+
+Run the same command again to update. As a library: `npm install template-ts`.
 
 ## Usage
 

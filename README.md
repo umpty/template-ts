@@ -21,11 +21,10 @@ greet('world');
 ## Development
 
 ```sh
-npm install
-npm run lint
-npm run typecheck
-npm test
+make check
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -1,6 +1,6 @@
 COVERAGE ?= 90
 
-.PHONY: check setup fmt lint test audit lock build
+.PHONY: check setup fmt lint test audit lock build sbom
 
 check: lint test audit
 
@@ -30,5 +30,9 @@ lock:
 build:
 	rm -rf dist
 	npx --no -- tsc -p tsconfig.build.json
+
+sbom:
+	mkdir -p dist-package
+	npm sbom --omit dev --sbom-format cyclonedx > dist-package/template-ts.cdx.json
 
 -include project.mk

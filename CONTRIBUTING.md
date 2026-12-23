@@ -10,6 +10,6 @@ runs everything CI runs: lint, tests with coverage, dependency audit. `make fmt`
 
 ## Requirements
 
-- Node 24
+- Node 26
 - make
 - `make setup` installs the rest

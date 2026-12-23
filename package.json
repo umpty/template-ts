@@ -3,9 +3,16 @@
   "version": "0.1.0",
   "description": "Starting point for umpty TypeScript projects",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umpty/template-ts.git"
+  },
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
+  },
+  "bin": {
+    "template-ts": "./dist/cli.js"
   },
   "exports": {
     ".": {
@@ -16,16 +23,10 @@
   "files": [
     "dist"
   ],
-  "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "lint": "biome check",
-    "format": "biome check --write",
-    "typecheck": "tsc",
-    "test": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 \"test/**/*.test.ts\""
-  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@types/node": "^26.6.12",
+    "knip": "^6.56.2",
     "typescript": "^7.1.2"
   }
 }

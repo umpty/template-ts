@@ -3,10 +3,12 @@
 .github/managed
 .github/workflows/ci.yml
 .github/workflows/release.yml
+.node-version
 .npmrc
 CONTRIBUTING.md
 LICENSE
 Makefile
 biome.json
+knip.json
 tsconfig.json
 tsconfig.build.json

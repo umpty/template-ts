@@ -1,4 +1,4 @@
-.PHONY: check setup fmt lint test audit lock
+.PHONY: check setup fmt lint test audit lock build
 
 check: lint test audit
 
@@ -6,15 +6,16 @@ setup:
 	npm ci
 
 fmt:
-	npm run format
+	npx --no -- biome check --write
 
 lint:
-	npm run lint
-	npm run typecheck
-	npm run build
+	npx --no -- biome check --error-on-warnings
+	npx --no -- tsc
+	npx --no -- knip
+	$(MAKE) build
 
 test:
-	npm test
+	node --test --experimental-test-coverage --test-coverage-include-all --test-coverage-include="src/**" --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 "test/**/*.test.ts"
 
 audit:
 	npm audit
@@ -23,3 +24,7 @@ audit:
 lock:
 	npm install --package-lock-only
 	npm ci
+
+build:
+	rm -rf dist
+	npx --no -- tsc -p tsconfig.build.json

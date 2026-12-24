@@ -41,7 +41,8 @@
       },
       "nursery": {
         "noFloatingPromises": "error",
-        "noMisusedPromises": "error"
+        "noMisusedPromises": "error",
+        "noUnsafeTypeAssertion": "error"
       }
     }
   }

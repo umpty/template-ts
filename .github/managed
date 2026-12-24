@@ -13,5 +13,6 @@ LICENSE
 Makefile
 biome.json
 knip.json
+outside.d.ts
 tsconfig.build.json
 tsconfig.json

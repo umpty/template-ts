@@ -1,6 +1,6 @@
 COVERAGE ?= 90
 SHELL := bash
-shipped = directory=$$(mktemp -d) && trap 'rm -rf "$$directory"' EXIT && cp package.json package-lock.json .npmrc "$$directory" && (cd "$$directory" && npm pkg delete devDependencies && npm install --package-lock-only --ignore-scripts --no-audit --no-fund > /dev/null && npm sbom --package-lock-only --sbom-format cyclonedx)
+shipped = directory=$$(mktemp -d) && trap 'rm -rf "$$directory"' EXIT && mkdir "$$directory/template-ts" && cp package.json package-lock.json .npmrc "$$directory/template-ts" && (cd "$$directory/template-ts" && npm pkg delete devDependencies && npm install --package-lock-only --ignore-scripts --no-audit --no-fund > /dev/null && npm sbom --package-lock-only --sbom-format cyclonedx)
 
 .PHONY: check setup fmt lint test audit lock build sbom
 

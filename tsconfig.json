@@ -21,5 +21,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
+  "files": ["outside.d.ts"],
   "include": ["src", "test"]
 }

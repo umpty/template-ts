@@ -1,5 +1,6 @@
 COVERAGE ?= 90
 SHELL := bash
+recorded = jq --argjson recorded "$$(cat .github/licenses.json 2> /dev/null || echo '{}')" -f .github/recorded.jq
 shipped = directory=$$(mktemp -d) && trap 'rm -rf "$$directory"' EXIT && mkdir "$$directory/template-ts" && cp package.json package-lock.json .npmrc "$$directory/template-ts" && (cd "$$directory/template-ts" && npm pkg delete devDependencies && npm install --package-lock-only --ignore-scripts --no-audit --no-fund > /dev/null && npm sbom --package-lock-only --sbom-format cyclonedx)
 
 .PHONY: check setup fmt lint test audit lock build sbom
@@ -25,7 +26,7 @@ test:
 audit:
 	npm audit
 	npm audit signatures
-	set -o pipefail; $(shipped) | jq -f .github/licenses.jq
+	set -o pipefail; $(shipped) | $(recorded) | jq -f .github/licenses.jq
 
 lock:
 	npm install --package-lock-only
